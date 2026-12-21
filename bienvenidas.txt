@@ -1,0 +1,37 @@
+# =====================================================================
+#  Mensajes de bienvenida de la versión de regalo de Memorias de Peón.
+#  Cada amigo: una línea «=== Nombre» (como quieras que salga, con tildes) y, debajo, su mensaje.
+#  En el enlace va sin tildes ni mayúsculas: «=== Álvaro» → ?para=alvaro
+#  Su enlace es la dirección de la app con «?para=nombre» al final,
+#  por ejemplo: https://redmanfansclubchess.github.io/mdp-regalo/?para=roberto
+#  El mensaje sale solo la primera vez que abre la app.
+#  Una línea en blanco separa párrafos. Las líneas que empiezan por # no salen.
+#  OJO: este archivo se puede leer en la web; nada que sea privado.
+# =====================================================================
+
+=== Roberto
+Roberto, esto empezó contigo. Tú me animaste a meterle caña al ajedrez y a apuntar a mi hijo a clases, y aquí estoy: con un cuaderno que ha crecido hasta convertirse en app.
+
+Tú, que eres de números, sabes que 64 casillas dan para infinitas cuentas pendientes. Aquí tienes un sitio para apuntarlas, repasarlas y saldarlas.
+
+Feliz Navidad y próspero Año Nuevo, Roberto. Nos vemos en el instituto.
+
+— Manuel
+
+=== Alejandro
+Alejandro, maestro: esta app lleva en la portada aquella frase que a ti te marcó y que tú me enseñaste, «Todo peón propio es un obstáculo». Dentro van tus clases, porque sin ellas no existiría.
+
+Es mi forma de darte las gracias: un cuaderno para repasar, equivocarse y volver a intentarlo, casilla a casilla. Úsalo tú, compártelo con tus alumnos, bórralo, cámbialo… hazlo tuyo.
+
+Feliz Navidad y próspero Año Nuevo.
+
+— Manuel, tu alumno de Iniciación 2
+
+=== Álvaro
+Álvaro, ¿te acuerdas de la app de ajedrez que estaba haciendo con IA? Aquí la tienes: un profe de música friki, sin saber programar, y Claude, tecleando a cuatro manos.
+
+Lleva Stockfish dentro, funciona sin conexión y el código es abierto, así que puedes levantarle el capó cuando quieras. Disfrútala, y ojalá te anime y te dé ideas para nuevos desarrollos.
+
+Feliz Navidad y próspero Año Nuevo, compi.
+
+— Manuel
