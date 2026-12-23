@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>MdP · Memorias de Peón</title>
-  <meta name="description" content="Memorias de Peón · Todo peón propio es un obstáculo. Casilla a casilla. Tu cuaderno de ajedrez.">
+  <meta name="description" content="Memorias de Peón · Todo peón propio es un obstáculo. Casilla a casilla. Cuaderno de ajedrez de Manuel Esteve.">
   <meta name="theme-color" content="#f4f0e8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="css/mdp.css">
   <script>
     // Aplica el tema guardado antes de pintar, para que no parpadee.
-    try { const a = JSON.parse(localStorage.getItem('regalo:mdp-aspecto') || '{}');
+    try { const a = JSON.parse(localStorage.getItem('mdp-aspecto') || '{}');
       if (a.tema) document.documentElement.dataset.tema = a.tema;
       if (a.tablero) document.documentElement.dataset.tablero = a.tablero; } catch (e) {}
   </script>

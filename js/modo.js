@@ -4,7 +4,7 @@
 //  dispositivo y se protege con copias. Solo cambia esta línea (la pone el script
 //  que prepara el zip de regalo): en la app de Manuel, false.
 // =====================================================================
-export const REGALO = true;
+export const REGALO = false;
 // En la versión de regalo no hay cuenta: un usuario fijo, solo de este dispositivo
 export const ID_LOCAL = '00000000-0000-4000-8000-0000000000aa';
 
