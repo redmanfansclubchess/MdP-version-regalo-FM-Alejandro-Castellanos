@@ -178,6 +178,41 @@ async function pruebas() {
     await ir('#/partida/' + vieja.id, 1500); $('.jug[data-ply="6"]')?.click();
     apunta(!!await hasta(() => $('[data-signo="??"]'), 5000) && !$('.v-graf svg'), 'Una partida guardada antes de la 6.30.0 se abre igual');
   }
+  // (6.31.0) Tu juego: consejos, tabla, Excel, informe y porqué
+  {
+    await ir('#/progreso?tab=partidas', 1500);
+    apunta(/Tu juego/i.test($('#insights')?.innerText || '') && !$('.ins-temas'), 'Tu juego: sin partidas, lo explica y no falla');
+    await D.guardar('repertorio', { id: crypto.randomUUID(), nombre: 'Philidor de prueba', color: 'white', orden: 1, lineas: [{ id: 'l1', nombre: 'Philidor', tipo: 'principal', pgn: '1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Nxd4 Nf6 5. Nc3 *' }] });
+    const mias = [];
+    for (let i = 0; i < 12; i++) {
+      const res = i < 8 ? '0-1' : '1-0';
+      const g = { id: crypto.randomUUID(), clase: 'mia', origen: 'lichess', lichess_id: 'prueba' + String(i).padStart(2, '0'), color: 'white', blancas: 'Ana', negras: 'Rival ' + i, rival: 'Rival ' + i, resultado: res, fecha: '2026-12-' + String(i + 1).padStart(2, '0'), ritmo: 'blitz',
+        pgn: `[Event "Rated Blitz game"]\n[White "Ana"]\n[Black "Rival ${i}"]\n[TimeControl "180+0"]\n\n1. e4 e5 2. Nf3 d6 3. Bb5+ c6 4. Ba4 b5 5. Bb3 Nf6 6. d3 Be7 ${res}`,
+        analisis: { fecha: '2026-12-10', prec: { yo: 70 + i, rival: 60 }, e: [{ ply: 4, t: 'b', mejor: 'd4', ev: -0.5, linea: ['d4', 'exd4', 'Nxd4'] }], cp: [30, 25, 30, 40, -300, -280, 350, 340, 330, 320, 310, 320], rel: Array(12).fill(120), tc: [180, 0] } };
+      mias.push(g); await D.guardar('partidas', g);
+    }
+    await ir('#/inicio', 1500);
+    apunta(/consejo de hoy/i.test($('#consejo')?.innerText || '') && !!$('#consejo a[href*="#/"]'), 'Inicio: el consejo del día, con «Entrenarlo»');
+    await ir('#/progreso?tab=partidas', 1500);
+    const tj = $('#insights').innerText;
+    apunta($$('.ins-tema').length === 5 && /33 %/.test(tj) && /8 de 12 se escapan/.test(tj), 'Tu juego: los cinco temas y el punto más flojo');
+    const linea = $('#insights a[href*="linea="]')?.getAttribute('href');
+    await ir(linea || '#/inicio', 2000); apunta(!!linea && !!$('cg-board'), '«Entrenarlo» abre el tramo de tu línea');
+    await ir('#/repaso?errores=lichess&solo=' + encodeURIComponent('pieza:B') + '&de=50.todas', 2500);
+    apunta(!!$('cg-board') && /de 10/.test($('main').innerText), '«Entrenarlo» abre tus errores de una pieza, de 10 en 10');
+    await ir('#/datos', 1200); const filas = () => $$('.dt tbody tr').length, primera = () => $('.dt tbody tr').innerText;
+    const f0 = filas(), p0 = primera(), th = $$('.dt thead th')[3]; th.querySelector('button').click(); await w(200); $$('.dt thead th')[3].querySelector('button').click(); await w(300);
+    apunta(f0 === 12 && filas() === 12 && primera() !== p0, 'Tabla de datos: las 12 partidas, y se ordena por precisión');
+    W.__descarga = null; $('#dt-excel').click(); const xl = await hasta(() => W.__descarga, 5000);
+    const xt = xl ? await (await fetch(xl.href)).text() : '';
+    apunta(xt.startsWith('PK') && /\.xlsx$/.test(xl.download) && xt.includes('Rival 11') && xt.includes('sheet3.xml'), 'Descargar Excel: un archivo con sus tres hojas');
+    await ir('#/informe', 1200); W.__descarga = null; $('#inf-pdf').click(); const pd = await hasta(() => W.__descarga, 5000);
+    const pt = pd ? await (await fetch(pd.href)).text() : '';
+    apunta($$('.a4').length >= 2 && pt.startsWith('%PDF') && pt.trimEnd().endsWith('%%EOF'), 'Informe: hojas A4 en la app, y su PDF');
+    await ir('#/partida/' + mias[0].id, 1500); const pq = await hasta(() => $('.err-porque'), 3000);
+    if (pq) { pq.value = pq.options[1].value; pq.dispatchEvent(new W.Event('change', { bubbles: true })); await w(600); }
+    apunta(!!Object.keys(D.obtener('partidas', mias[0].id).analisis.porque || {}).length, 'Se puede apuntar el porqué de un error, y se guarda');
+  }
   // (6.29.0) Voz, letra y Mi progreso
   const V = await imp('voz.js');
   apunta(V.aVoz('Tras 12.Cf3 Cc6 ataca f7 [B14, cap. 3]') === 'Tras caballo efe tres, caballo ce seis ataca efe siete' && V.sanAVoz('Rxe8+') === 'torre por e ocho, jaque', 'Voz: lee la notación en español');
